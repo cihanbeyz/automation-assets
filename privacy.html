@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self'; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self' https://cal.com">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Privacy Policy | Linta</title>
+<meta name="description" content="How Linta collects, uses and protects information, including calls and texts handled by Ava.">
+<meta name="robots" content="noindex,nofollow" data-predomain>
+<link rel="canonical" href="https://YOUR-DOMAIN.com/privacy.html">
+<link rel="icon" href="assets/brand/favicon-v10.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="assets/brand/favicon-32-v10.png"><link rel="apple-touch-icon" href="assets/brand/apple-touch-icon-v10.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@500;600&amp;family=Space+Grotesk:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="linta.css?v=17">
+<link rel="stylesheet" href="linta-mobile-peak.css?v=28">
+<style>
+  .priv-progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    z-index: 120;
+    pointer-events: none;
+    background: rgba(15, 23, 42, .06);
+  }
+  .priv-progress > i {
+    display: block;
+    height: 100%;
+    width: 100%;
+    transform-origin: left center;
+    transform: scaleX(var(--priv-p, 0));
+    background: linear-gradient(90deg, #22d3ee, #2563eb 60%, #17a673);
+    transition: transform .08s linear;
+  }
+  main.legal {
+    padding-top: clamp(104px, 13vw, 148px);
+    padding-bottom: clamp(64px, 9vw, 112px);
+  }
+  .legal-card {
+    background: rgba(255, 255, 255, .94);
+    border: 1px solid rgba(120, 150, 180, .22);
+    border-radius: 26px;
+    padding: clamp(24px, 4.5vw, 48px);
+    box-shadow: 0 26px 64px -34px rgba(12, 27, 42, .28);
+  }
+  .legal-layout {
+    display: grid;
+    grid-template-columns: 230px minmax(0, 1fr);
+    gap: clamp(24px, 4vw, 44px);
+    align-items: start;
+    margin-top: 24px;
+  }
+  .legal-toc {
+    position: sticky;
+    top: 96px;
+    display: grid;
+    gap: 4px;
+    padding: 14px;
+    border-radius: 18px;
+    background: #f4f8fb;
+    border: 1px solid rgba(120, 150, 180, .2);
+    font-size: .84rem;
+  }
+  .legal-toc a {
+    padding: 7px 10px;
+    border-radius: 10px;
+    color: #4b5d70;
+    text-decoration: none;
+    font-weight: 500;
+    transition: background-color .2s ease, color .2s ease, transform .25s cubic-bezier(.16, 1, .3, 1);
+  }
+  .legal-toc a:hover, .legal-toc a.is-active {
+    background: #e3eefb;
+    color: #1d4ed8;
+    transform: translateX(2px);
+  }
+  .legal-body h2 {
+    scroll-margin-top: 96px;
+    margin-top: 28px;
+  }
+  .legal-body h2:first-child {
+    margin-top: 0;
+  }
+  .legal-body [data-sec-reveal] {
+    opacity: 0;
+    transform: translateY(14px);
+    transition: opacity .55s cubic-bezier(.16, 1, .3, 1), transform .65s cubic-bezier(.16, 1, .3, 1);
+  }
+  .legal-body [data-sec-reveal].in {
+    opacity: 1;
+    transform: none;
+  }
+  @media (max-width: 860px) {
+    .legal-layout {
+      grid-template-columns: 1fr;
+    }
+    .legal-toc {
+      position: static;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .priv-progress { display: none; }
+    .legal-body [data-sec-reveal] { opacity: 1; transform: none; transition: none; }
+  }
+</style>
+</head>
+<body>
+<div class="priv-progress" aria-hidden="true"><i id="priv-bar"></i></div>
+<header class="nav lg">
+  <a class="logo" href="index.html" aria-label="Linta home"><img src="assets/brand/linta-logo.svg" alt="Linta" width="100" height="34"></a>
+  <a class="btn primary sm" href="https://cal.com/linta/revenue-audit" target="_blank" rel="noopener">Book free audit <span class="arr">→</span></a>
+</header>
+<main class="legal"><div class="wrap">
+<div class="legal-card">
+<span class="eyebrow">Legal</span>
+<h1>Privacy Policy</h1>
+<p>Last updated: December 14, 2026. This policy explains what information Linta (Linta Agency) collects, why, and what you can do about it. You can reach us at any time by email.</p>
+<div class="legal-layout">
+  <nav class="legal-toc" aria-label="Policy sections">
+    <a href="#s1">1. What we collect</a>
+    <a href="#s2">2. How we use it</a>
+    <a href="#s3">3. Calls &amp; texts via Ava</a>
+    <a href="#s4">4. Sharing</a>
+    <a href="#s5">5. Retention</a>
+    <a href="#s6">6. Your choices</a>
+    <a href="#s7">7. Security</a>
+    <a href="#s8">8. Children</a>
+    <a href="#s9">9. Changes &amp; contact</a>
+  </nav>
+  <div class="legal-body">
+    <section id="s1" data-sec-reveal>
+      <h2>1. What we collect on this website</h2>
+      <ul>
+        <li><b>Booking details.</b> When you book a Revenue Audit, our scheduling provider (Cal.com) collects your name, email, phone number, company and any notes you add. If you book from the calculator, the numbers you entered are passed along as notes so we can prepare for your call.</li>
+        <li><b>Emails you send us.</b> If you email us, we keep the conversation so we can reply and follow up.</li>
+        <li><b>Basic technical data.</b> Our hosting provider and browser may log standard request data (IP address, device and browser type, pages requested). The site stores a small flag in your browser session so the intro animation does not replay, and caches files on your device to load faster. This website does not use advertising trackers or analytics cookies.</li>
+        <li><b>Third-party resources.</b> The site loads fonts from Google Fonts, so Google receives your IP address when your browser requests them. All scripts and 3D libraries are served from this site itself.</li>
+      </ul>
+    </section>
+    <section id="s2" data-sec-reveal>
+      <h2>2. How we use it</h2>
+      <ul>
+        <li>To schedule and run your audit and reply to your questions.</li>
+        <li>To prepare a proposal and, if you become a customer, set up and run your service.</li>
+        <li>To keep the site secure and working.</li>
+      </ul>
+      <p>We do not sell your personal information.</p>
+    </section>
+    <section id="s3" data-sec-reveal>
+      <h2>3. If you become a customer: calls and texts handled by Ava</h2>
+      <p>When Linta sets up Ava for your business, we process calls and text messages between your callers and Ava on your behalf. That can include caller phone numbers, call recordings, transcripts, summaries, appointment details and text messages. For that data, <b>you</b> are the business that decides how it is used and <b>Linta acts as your service provider</b>.</p>
+      <ul>
+        <li>Ava tells callers they are speaking with an AI assistant. Where the law requires it, callers are told the call may be recorded or transcribed.</li>
+        <li>You are responsible for having a lawful basis and any required consent to text your customers, including consent rules for automated texts. We set up opt-out handling (for example, replying STOP) as part of text-back.</li>
+        <li>We use the data only to provide and improve your service and to meet legal obligations.</li>
+      </ul>
+    </section>
+    <section id="s4" data-sec-reveal>
+      <h2>4. Who we share it with</h2>
+      <p>Only with service providers that help us run the service (scheduling, hosting, telephony, text messaging, speech and AI processing, calendar and CRM integrations you ask us to connect), and when required by law. They may only use the data to provide their service to us.</p>
+    </section>
+    <section id="s5" data-sec-reveal>
+      <h2>5. How long we keep it</h2>
+      <p>Website and audit-booking data: as long as needed to deal with your enquiry and for a reasonable period after. Customer call and text data: for the length of your service and a short period afterwards, unless you ask us to delete it sooner or the law requires otherwise.</p>
+    </section>
+    <section id="s6" data-sec-reveal>
+      <h2>6. Your choices</h2>
+      <p>You can ask to see, correct or delete your personal information, or object to how we use it, by emailing us. If you are in a region with specific privacy rights (for example California, the EU or the UK), those rights apply and we will honor them. You can clear cached site data in your browser settings at any time.</p>
+    </section>
+    <section id="s7" data-sec-reveal>
+      <h2>7. Security</h2>
+      <p>We use reasonable technical and organizational measures to protect your information. No system is perfectly secure, so we cannot guarantee absolute security.</p>
+    </section>
+    <section id="s8" data-sec-reveal>
+      <h2>8. Children</h2>
+      <p>This site is for businesses and is not directed at children.</p>
+    </section>
+    <section id="s9" data-sec-reveal>
+      <h2>9. Changes and contact</h2>
+      <p>We will post changes on this page and update the date above. Questions or requests: <a href="mailto:lintaagency@gmail.com">lintaagency@gmail.com</a>.</p>
+    </section>
+  </div>
+</div>
+</div>
+</div></main>
+<footer>
+  <div class="wrap fw">
+    <div><img src="assets/brand/linta-logo.svg" alt="Linta" width="106" height="36"><p>Linta builds AI receptionist and missed-call recovery systems for HVAC, plumbing and water restoration companies.</p></div>
+    <div><p class="footlinks"><a href="index.html">Home</a><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms of Service</a></p><p style="margin-top:8px"><a href="mailto:lintaagency@gmail.com">lintaagency@gmail.com</a></p></div>
+  </div>
+  <div class="wrap" style="margin-top:28px"><p>© <span id="y">2026</span> Linta.</p></div>
+</footer>
+<script>
+(function () {
+  var yEl = document.getElementById("y");
+  if (yEl) yEl.textContent = String(new Date().getFullYear());
+  var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var bar = document.getElementById("priv-bar");
+  var tocLinks = Array.prototype.slice.call(document.querySelectorAll(".legal-toc a"));
+  var secs = tocLinks.map(function (a) { return document.querySelector(a.getAttribute("href")); }).filter(Boolean);
+
+  function syncScroll() {
+    var doc = document.documentElement;
+    var max = Math.max(1, doc.scrollHeight - window.innerHeight);
+    var ratio = Math.min(1, Math.max(0, window.scrollY / max));
+    if (bar) bar.style.setProperty("--priv-p", ratio.toFixed(4));
+    var pivot = window.scrollY + window.innerHeight * 0.28;
+    var activeId = secs.length ? "#" + secs[0].id : "";
+    for (var i = 0; i < secs.length; i++) {
+      if (secs[i].offsetTop <= pivot) activeId = "#" + secs[i].id;
+    }
+    tocLinks.forEach(function (a) {
+      a.classList.toggle("is-active", a.getAttribute("href") === activeId);
+    });
+  }
+
+  window.addEventListener("scroll", function () { requestAnimationFrame(syncScroll); }, { passive: true });
+  syncScroll();
+
+  var revEls = Array.prototype.slice.call(document.querySelectorAll("[data-sec-reveal]"));
+  if (reduced || !("IntersectionObserver" in window)) {
+    revEls.forEach(function (el) { el.classList.add("in"); });
+  } else {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (ent) {
+        if (ent.isIntersecting) {
+          ent.target.classList.add("in");
+          io.unobserve(ent.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    revEls.forEach(function (el) { io.observe(el); });
+  }
+})();
+</script>
+</body>
+</html>
