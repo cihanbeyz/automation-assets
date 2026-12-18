@@ -15,8 +15,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@500;600&amp;family=Space+Grotesk:wght@400;500;600&amp;display=swap" rel="stylesheet">
 <link rel="stylesheet" href="linta.css?v=17"><link rel="stylesheet" href="linta-clean.css?v=27">
-<script type="module" src="linta.js?v=24"></script><script defer src="linta-showcase.js?v=24"></script><script defer src="linta-extras.js?v=4"></script>
-<link rel="stylesheet" href="linta-mobile-peak.css?v=27">
+<script type="module" src="linta.js?v=25"></script><script defer src="linta-showcase.js?v=24"></script><script defer src="linta-extras.js?v=5"></script>
+<link rel="stylesheet" href="linta-mobile-peak.css?v=29">
 <style id="linta-peak-home">
   :root {
     --linta-cinema-ease: cubic-bezier(0.16, 1, 0.3, 1);
@@ -186,25 +186,14 @@
     touch-action: manipulation;
     transition: transform 0.32s var(--linta-spring-ease), box-shadow 0.32s var(--linta-cinema-ease), filter 0.28s ease;
   }
-  .btn.primary,
-  .nav .btn.primary {
-    background: linear-gradient(118deg, #ff9636, #ef6c00);
-    color: #06101c;
-    border-color: transparent;
-    box-shadow:
-      0 10px 26px -10px color-mix(in srgb, var(--cta) 58%, transparent),
-      inset 0 1px 0 rgba(255, 255, 255, 0.52);
+  .btn.primary {
+    box-shadow: 0 10px 26px rgba(14, 118, 196, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.32);
   }
   @media (hover: hover) {
-    .btn.primary:hover,
-    .nav .btn.primary:hover {
+    .btn.primary:hover {
       transform: translateY(-2px);
-      background: linear-gradient(118deg, #ffa24d, #f57500);
-      color: #06101c;
-      box-shadow:
-        0 14px 32px -10px color-mix(in srgb, var(--cta) 68%, transparent),
-        inset 0 1px 0 rgba(255, 255, 255, 0.68);
-      filter: brightness(1.03);
+      box-shadow: 0 16px 34px rgba(24, 148, 232, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.42);
+      filter: brightness(1.05);
     }
   }
   .btn:active {
@@ -341,15 +330,15 @@
 <section class="sec" id="guarantee"><div class="wrap">
   <article class="guar lg" data-lg data-r>
     <div class="seal" aria-hidden="true">
-      <svg class="ring" viewBox="0 0 200 200"><defs><path id="circ" d="M100,100 m-82,0 a82,82 0 1,1 164,0 a82,82 0 1,1 -164,0"/></defs><text font-family="JetBrains Mono, monospace" font-size="12.4" letter-spacing="3.2" fill="#ffe2ad"><textPath href="#circ">ANSWERED-CALL GUARANTEE • 30 DAYS • 100% ANSWERED • </textPath></text></svg>
+      <svg class="ring" viewBox="0 0 200 200"><defs><path id="circ" d="M100,100 m-82,0 a82,82 0 1,1 164,0 a82,82 0 1,1 -164,0"/></defs><text font-family="JetBrains Mono, monospace" font-size="12.4" letter-spacing="3.2" fill="#ffe2ad"><textPath href="#circ">ANSWERED-CALL GUARANTEE • 30 DAYS • 95%+ ANSWERED • </textPath></text></svg>
       <div class="core"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></div>
     </div>
     <div>
       <span class="eyebrow" style="color:#ffd08a">The guarantee</span>
       <h2 data-split>The Answered-Call <span class="gt-gold">Guarantee</span></h2>
-      <p class="terms">In your first 30 days, Ava answers <b>100% of the inbound calls routed to her</b>, 24/7, and attempts a text-back on every missed one. If a single call goes unanswered or unlogged, <b>we work free until the system is fixed</b>. If we cannot fix it within 60 days, <b>you get every dollar back.</b></p>
+      <p class="terms">In your first 30 days, Ava answers <b>at least 95% of the calls routed to her</b>, 24/7, and texts back the callers she cannot pick up. If we fall short, <b>we fix it at no charge and credit your next month</b> until we are back above 95%. Plans are month-to-month, so you can cancel anytime.</p>
       <p class="tag gt-gold">We guarantee the system. You keep the customers.</p>
-      <div class="qa lg" style="margin-top:26px;--rad:18px;max-width:640px"><button aria-expanded="false">How we measure it<span class="pm" aria-hidden="true"></span></button><div class="pan"><div><p>Answered means Ava picks up and the call appears in your dashboard with a transcript or summary. Covered calls are the calls routed to Ava under your plan: on Catch, after-hours, busy and missed calls; on Capture and Dominate, every call. Not covered: outages at your phone carrier or other telecom providers that we cannot control (we still send a text-back wherever we can), and calls that never reach Ava because forwarding was switched off.</p></div></div></div>
+      <div class="qa lg" style="margin-top:26px;--rad:18px;max-width:640px"><button aria-expanded="false">How we measure it<span class="pm" aria-hidden="true"></span></button><div class="pan"><div><p>Answered means Ava picks up and the call appears in your dashboard with a transcript or summary. We measure it as answered calls divided by covered calls over your first 30 days, and show you the number. Covered calls are the calls routed to Ava under your plan: on Catch, after-hours, busy and missed calls; on Capture and Dominate, every call. Not covered: outages at your phone carrier or other telecom providers that we cannot control, calls that never reach Ava because forwarding was switched off, and spam or robocalls.</p></div></div></div>
     </div>
   </article>
 </div></section>

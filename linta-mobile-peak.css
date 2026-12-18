@@ -1,4 +1,3 @@
-
 /* Linta responsive refinement — v28
    Focus: compact mobile navigation, current-gen demo handset, always-visible sample controls,
    legible sample dashboards, aligned 3D phase accents, and resilient touch sizing on all trade pages. */
@@ -619,51 +618,81 @@ button, .btn, a {
   }
 }
 
-/* ===== Peak Conversion Color System — Mobile Peak ===== */
-/* Uses centralized CTA variables from linta.css.
-   Keep all responsive, navigation and phone-demo rules above untouched. */
+/* =========================================================================
+   v27 colour system: ONE bold action colour.
+   Blue/teal = trust (unchanged). Orange = "click here" (buttons only).
+   Red = money lost, green = money won (unchanged). Change --cta here to re-brand every button.
+   ========================================================================= */
+:root { --cta: #ef6c00; --cta2: #ff9a3d; --cta-ink: #1f1100; --cta-glow: rgba(239, 108, 0, 0.45); }
+body[data-niche="plumbing"], body:not([data-niche]):not(.legalpage) { --cta: #ff8a1f; --cta2: #ffb45c; --cta-glow: rgba(255, 138, 31, 0.5); }
 
-.btn.primary,
-.nav .btn.primary,
-.nav .btn.primary.sm,
-.hero .cta .btn.primary {
-  background: linear-gradient(118deg, var(--cta, #ff8a1f), var(--cta2, #ffb45c));
-  color: #06101c;
-  border-color: transparent;
-  box-shadow:
-    0 10px 26px -10px rgba(255, 138, 31, .48),
-    inset 0 1px 0 rgba(255, 255, 255, .48);
-  transition:
-    background .3s ease,
-    box-shadow .3s ease,
-    transform .3s ease,
-    filter .3s ease;
+html body .btn.primary,
+html body[data-niche] .btn.primary {
+  background: linear-gradient(120deg, var(--cta), var(--cta2)) !important;
+  color: var(--cta-ink) !important;
+  font-weight: 700;
+  box-shadow: 0 10px 28px -8px var(--cta-glow), inset 0 1px 0 rgba(255, 255, 255, 0.45) !important;
 }
-
 @media (hover: hover) {
-  .btn.primary:hover,
-  .nav .btn.primary:hover,
-  .nav .btn.primary.sm:hover,
-  .hero .cta .btn.primary:hover {
-    filter: brightness(1.07);
-    color: #06101c;
-    box-shadow:
-      0 14px 32px -10px rgba(255, 138, 31, .62),
-      inset 0 1px 0 rgba(255, 255, 255, .62);
-    transform: translateY(-2px);
+  html body .btn.primary:hover,
+  html body[data-niche] .btn.primary:hover {
+    filter: brightness(1.07) saturate(1.05);
+    box-shadow: 0 16px 38px -8px var(--cta-glow), inset 0 1px 0 rgba(255, 255, 255, 0.55) !important;
   }
 }
+html body .btn.primary:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+html body .btn.primary:disabled { filter: grayscale(0.4) brightness(0.9); }
 
-.btn.primary:focus-visible,
-.nav .btn.primary:focus-visible,
-.hero .cta .btn.primary:focus-visible {
-  outline: 3px solid var(--cta, #ff8a1f);
-  outline-offset: 3px;
+/* Meaning-coded numbers in the calculator, readable on the light cards:
+   red = money lost, green = money won back. (Orange is reserved for buttons.) */
+body[data-niche] #calc .gt-pain,
+body[data-niche] .meter .gt-pain {
+  background-image: linear-gradient(95deg, #d6303f, #e8505f) !important;
+}
+body[data-niche] #calc .gt-fix {
+  background-image: linear-gradient(95deg, #0f8a63, #138d84) !important;
 }
 
-/* Keep phone play & secondary controls distinct from the orange audit CTA. */
-.phone-play:focus-visible,
-.phone-book:focus-visible {
-  outline: 3px solid var(--cta, #ff8a1f);
-  outline-offset: 3px;
-}
+/* Readable helper lines under the big calculator numbers (were pale pink / mint on white). */
+body[data-niche] #calc .every { color: #b4232f; }
+body[data-niche] #calc .sub { color: #0b6f57; }
+
+/* ===== v29: modern marquee, animated trade cards ===== */
+html body .marquee { padding: 14px 0; border-block: 1px solid rgba(92,200,255,.18); background: linear-gradient(90deg, rgba(8,22,40,.72), rgba(10,40,64,.6) 50%, rgba(8,22,40,.72)); overflow: hidden; display: grid; gap: 10px; mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent); -webkit-mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent); }
+html body[data-niche="hvac"] .marquee, html body[data-niche="restoration"] .marquee { background: linear-gradient(90deg, rgba(214,236,248,.85), rgba(190,226,244,.8) 50%, rgba(214,236,248,.85)); border-block-color: rgba(37,99,235,.16); }
+html body .marquee .track { display: flex; gap: 0; width: max-content; animation: lmq 46s linear infinite; font: 600 .8rem var(--f-m, monospace); letter-spacing: .12em; text-transform: uppercase; color: #cfe6f7; will-change: transform; }
+html body .marquee .track.rev { animation-direction: reverse; animation-duration: 58s; }
+html body .marquee:hover .track { animation-play-state: paused; }
+html body .marquee .track span { flex: none; margin-right: 14px; padding: 9px 20px 9px 16px; border-radius: 99px; display: inline-flex; align-items: center; gap: 10px; background: linear-gradient(135deg, rgba(255,255,255,.14), rgba(255,255,255,.04)); border: 1px solid rgba(160,215,255,.28); box-shadow: inset 0 1px 0 rgba(255,255,255,.18); color: inherit; transition: transform .3s ease, border-color .3s ease; }
+html body .marquee .track span::before { content: ""; margin: 0; width: 8px; height: 8px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #fff, #5cc8ff 55%, #2563eb); box-shadow: 0 0 10px 1px rgba(92,200,255,.7); }
+html body .marquee .track span:nth-child(3n+2)::before { background: radial-gradient(circle at 35% 35%, #fff, #ffb45c 55%, #ef6c00); box-shadow: 0 0 10px 1px rgba(255,150,40,.7); }
+html body .marquee .track span:nth-child(3n)::before { background: radial-gradient(circle at 35% 35%, #fff, #4ee0b5 55%, #0f8a63); box-shadow: 0 0 10px 1px rgba(60,220,170,.6); }
+html body .marquee .track span:hover { transform: translateY(-2px); border-color: rgba(255,170,80,.7); color: #fff; }
+html body[data-niche="hvac"] .marquee .track, html body[data-niche="restoration"] .marquee .track { color: #1d4766; }
+html body[data-niche="hvac"] .marquee .track span, html body[data-niche="restoration"] .marquee .track span { background: linear-gradient(135deg, rgba(255,255,255,.9), rgba(255,255,255,.55)); border-color: rgba(37,99,235,.22); box-shadow: 0 6px 16px -10px rgba(18,59,81,.4); }
+@keyframes lmq { to { transform: translateX(-50%); } }
+
+/* trade cards */
+.tcard .img { animation: tcKen 16s ease-in-out infinite alternate; animation-play-state: paused; }
+.tcard.fx-on .img { animation-play-state: running; }
+@keyframes tcKen { from { scale: 1; translate: -1.2% 0; } to { scale: 1.09; translate: 1.2% -1.4%; } }
+.tcard .fx { position: absolute; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; border-radius: inherit; }
+.tcard .fx i { position: absolute; display: block; animation-play-state: paused; will-change: transform, opacity; }
+.tcard.fx-on .fx i, .tcard.fx-on .fx b { animation-play-state: running; }
+.tcard .fx b { position: absolute; inset: -20%; display: block; animation-play-state: paused; }
+/* HVAC: airflow streaks + cold sheen */
+.tcard[data-k="hvac"] .fx i { left: -50%; width: 50%; height: 2px; border-radius: 2px; background: linear-gradient(90deg, transparent, rgba(220,245,255,.85), transparent); filter: blur(.6px); top: var(--y); opacity: 0; animation: tcAir var(--t) linear var(--d) infinite; }
+@keyframes tcAir { 0% { transform: translateX(0); opacity: 0; } 15% { opacity: .9; } 85% { opacity: .6; } 100% { transform: translateX(330%); opacity: 0; } }
+.tcard[data-k="hvac"] .fx b { background: radial-gradient(40% 30% at 30% 25%, rgba(120,210,255,.32), transparent 70%); animation: tcSheen 9s ease-in-out infinite alternate; }
+@keyframes tcSheen { to { transform: translate(18%, 10%); } }
+/* Plumbing: rising warm steam + falling drops */
+.tcard[data-k="plumbing"] .fx i { bottom: -12%; left: var(--x); width: var(--s); height: var(--s); border-radius: 50%; background: radial-gradient(circle, rgba(255,226,190,.55), rgba(255,226,190,0) 70%); filter: blur(5px); opacity: 0; animation: tcSteam var(--t) ease-in var(--d) infinite; }
+@keyframes tcSteam { 0% { transform: translate(0,0) scale(.6); opacity: 0; } 20% { opacity: .75; } 100% { transform: translate(22px,-440px) scale(2.1); opacity: 0; } }
+.tcard[data-k="plumbing"] .fx b { background: radial-gradient(35% 28% at 70% 80%, rgba(255,150,60,.26), transparent 70%); animation: tcSheen 7s ease-in-out infinite alternate-reverse; }
+/* Restoration: caustic light + rising bubbles */
+.tcard[data-k="restoration"] .fx i { bottom: -8%; left: var(--x); width: var(--s); height: var(--s); border-radius: 50%; border: 1px solid rgba(210,250,255,.75); background: radial-gradient(circle at 30% 30%, rgba(255,255,255,.6), rgba(255,255,255,.05) 60%); opacity: 0; animation: tcBub var(--t) ease-in var(--d) infinite; }
+@keyframes tcBub { 0% { transform: translate(0,0); opacity: 0; } 15% { opacity: .9; } 50% { transform: translate(14px,-200px); } 100% { transform: translate(-10px,-460px); opacity: 0; } }
+.tcard[data-k="restoration"] .fx b { background: repeating-radial-gradient(ellipse 120px 70px at 30% 40%, rgba(120,230,255,.0) 0 18px, rgba(120,230,255,.16) 24px, rgba(120,230,255,0) 34px); mix-blend-mode: screen; animation: tcCaus 11s ease-in-out infinite alternate; }
+@keyframes tcCaus { from { transform: translate(-6%, -3%) rotate(0deg); } to { transform: translate(6%, 4%) rotate(6deg); } }
+@media (prefers-reduced-motion: reduce) { .tcard .fx { display: none; } .tcard .img { animation: none; } html body .marquee .track { animation-duration: 180s; } }
+@media (pointer: coarse) { .tcard .fx i:nth-child(n+7) { display: none; } }

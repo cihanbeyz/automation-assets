@@ -494,7 +494,7 @@ function renderPlans(N) {
       <div class="price">${fmt$(p.monthly)}<small> /month</small></div>
       <div class="setup">${spots > 0 ? `<s>${fmt$(p.setup)} setup</s><b>$0 setup for Founding Partners</b>` : `${fmt$(p.setup)} one-time setup`}</div>
       <ul>${p.features.map((f) => `<li>${fill(f)}</li>`).join("")}</ul>
-      <a class="btn ${p.rec ? "primary" : "lg"} mag" href="${CONFIG.cal.audit}" target="_blank" rel="noopener">Book my free audit <span class="arr">→</span></a>
+      <a class="btn primary mag" href="${CONFIG.cal.audit}" target="_blank" rel="noopener">Book my free audit <span class="arr">→</span></a>
     </article>`).join("");
   const sp = $("#spots"); if (sp) { if (tracked && spots > 0) { sp.hidden = false; sp.textContent = `${spots} of 3 spots open`; } else sp.hidden = true; }
   const fd = $("#found"); if (fd && tracked && spots <= 0) fd.hidden = true;
@@ -1009,7 +1009,6 @@ function demos(N) {
 function faq() {
   $$(".qa").forEach((q) => {
     const b = $("button", q);
-    const panel = $(".qa-panel", q) || $("[role='region']", q) || q.lastElementChild;
     if (!b) return;
     b.addEventListener("click", () => {
       const open = q.classList.contains("open");
@@ -1017,18 +1016,8 @@ function faq() {
         o.classList.remove("open");
         const ob = $("button", o);
         if (ob) ob.setAttribute("aria-expanded", "false");
-        const op = $(".qa-panel", o) || $("[role='region']", o);
-        if (op && !REDUCE) op.style.maxHeight = "";
       });
-      if (!open) {
-        q.classList.add("open");
-        b.setAttribute("aria-expanded", "true");
-        if (panel && !REDUCE) {
-          panel.style.maxHeight = panel.scrollHeight + "px";
-        }
-      } else if (panel && !REDUCE) {
-        panel.style.maxHeight = "";
-      }
+      if (!open) { q.classList.add("open"); b.setAttribute("aria-expanded", "true"); }
     });
   });
 }

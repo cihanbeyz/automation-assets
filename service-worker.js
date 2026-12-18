@@ -1,6 +1,6 @@
 /* Linta safe runtime cache — no image resizing/compression and no visual changes.
    Bump CACHE_VERSION whenever this caching logic itself changes. */
-const CACHE_VERSION = "linta-cache-v15";
+const CACHE_VERSION = "linta-cache-v17";
 const STATIC_CACHE = `${CACHE_VERSION}-static`;
 const PAGE_CACHE = `${CACHE_VERSION}-pages`;
 const MAX_STATIC_ENTRIES = 180;
