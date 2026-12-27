@@ -1,0 +1,25 @@
+/* Linta conversion CTA palette — loaded after all other stylesheets.
+   Primary action buttons only. Trust/trade accents and loss/recovery colors stay unchanged. */
+.btn.primary,
+.nav .btn.primary {
+  color: #06101c !important;
+  background: linear-gradient(118deg, var(--cta), var(--cta2)) !important;
+  border: 1px solid transparent !important;
+  box-shadow:
+    0 10px 26px -10px color-mix(in srgb, var(--cta) 58%, transparent),
+    inset 0 1px 0 rgba(255, 255, 255, .52) !important;
+  animation: none !important;
+}
+.btn.primary:hover,
+.nav .btn.primary:hover {
+  color: #06101c !important;
+  background: linear-gradient(118deg, color-mix(in srgb, var(--cta) 88%, white), var(--cta2)) !important;
+  box-shadow:
+    0 14px 32px -10px color-mix(in srgb, var(--cta) 68%, transparent),
+    inset 0 1px 0 rgba(255, 255, 255, .68) !important;
+}
+.btn.primary:active,
+.nav .btn.primary:active {
+  color: #06101c !important;
+  transform: translateY(1px) scale(.985);
+}
